@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>
+/* 화면 높이 고정: 모바일 주소창이 접히고 펴져도 레이아웃이 움직이지 않도록 1% 높이를 --vh에 한 번만 저장 */
+(function(){var d=document.documentElement,w=0;d.classList.add('js');
+function set(){var iw=window.innerWidth;if(iw<=768&&iw===w)return;w=iw;d.style.setProperty('--vh',(window.innerHeight/100)+'px');}
+set();window.addEventListener('resize',set);window.addEventListener('orientationchange',function(){w=0;setTimeout(set,200);});})();
+</script>
+<title>베어브릭 히어로즈 X 피카플레이 PC방 혜택 이벤트</title>
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
+<link rel="apple-touch-icon" href="assets/images/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="히어로의 즐거움은 두 배! PICA PC방에서 베어브릭 히어로즈를 플레이하고 특별한 마일리지 보상을 받아보세요!">
+
+<!-- [BACKEND] og:url·twitter:url·이미지 경로의 배포 폴더명(20261218_bearbrick) 확인 필요. 썸네일(Thumbnail_800x400.jpg, Thumbnail_1200x630.jpg)은 assets/에 업로드 -->
+<!-- Open Graph -->
+<meta property="og:site_name" content="피카플레이">
+<meta property="og:title" content="베어브릭 히어로즈 X 피카플레이 PC방 혜택 이벤트">
+<meta property="og:description" content="히어로의 즐거움은 두 배! PICA PC방에서 베어브릭 히어로즈를 플레이하고 특별한 마일리지 보상을 받아보세요!">
+<meta property="og:url" content="https://ics.mediaweb.co.kr/_event/20261218_bearbrick/index.html">
+<meta property="og:image" content="https://ics.mediaweb.co.kr/_event/20261218_bearbrick/assets/Thumbnail_800x400.jpg">
+<meta property="og:image:alt" content="베어브릭 히어로즈 X 피카플레이 PC방 혜택 이벤트">
+
+<!-- Twitter / X 카드 -->
+<meta name="twitter:url" content="https://ics.mediaweb.co.kr/_event/20261218_bearbrick/index.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="베어브릭 히어로즈 X 피카플레이 PC방 혜택 이벤트">
+<meta name="twitter:description" content="히어로의 즐거움은 두 배! PICA PC방에서 베어브릭 히어로즈를 플레이하고 특별한 마일리지 보상을 받아보세요!">
+<meta name="twitter:image" content="https://ics.mediaweb.co.kr/_event/20261218_bearbrick/assets/Thumbnail_1200x630.jpg">
+<meta name="twitter:image:alt" content="베어브릭 히어로즈 X 피카플레이 PC방 혜택 이벤트">
+
+<!-- 폰트 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&amp;text=0123456789%2C&amp;display=swap" rel="stylesheet">
+<!-- 스타일 (CSS 파일 대신 페이지에 직접 포함) -->
+<style>
+@charset "utf-8";
+/* 스크롤바 숨김 */
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+@font-face{font-family:'VITRO_CORE_TTF';src:url('https://cdn.jsdelivr.net/npm/@noonnu/vitro-core@0.1.0/fonts/vitrocore-normal.woff') format('woff');font-weight:normal;font-display:swap}
+
+/* ===== Variables ===== */
+:root{
+  --hdr-h:80px;
+  --bg:#04060f;
+  --bar-top:clamp(16px,2vw,32px);
+  --bar-h:calc(100vw * 16.33 / 432 * .58);
+  --side-dim:linear-gradient(90deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 78%, rgba(0,0,0,.85) 100%);
+  --frame-h:url('assets/images/frame_h_blue.webp');
+  --frame-v:url('assets/images/frame_blue.webp');
+}
+
+/* ===== Reset ===== */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:#f4f1ea;font-family:"Roboto","Noto Sans KR",-apple-system,"Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}
+img{display:block;max-width:100%}
+button{font-family:inherit}
+a{color:#d4d4d4;text-decoration:none}
+.blind{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.wrap{position:relative;min-height:calc(var(--vh,1vh) * 100);background:var(--bg);color:#f4f1ea}
+
+/* ===== Header ===== */
+.cb-header{position:fixed;top:0;left:0;right:0;z-index:1000;min-height:var(--hdr-h);background:linear-gradient(90deg,#000 0%,#060712 100%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center}
+.cb-header__inner{max-width:1440px;width:100%;padding:0 clamp(12px,3vw,40px);display:flex;align-items:center;justify-content:center;gap:clamp(12px,3.4vw,48px)}
+.cb-header__notice-wrap{display:flex;align-items:center;justify-content:center;gap:24px;min-width:0}
+.toggle-btn{width:112px;height:44px;padding:0;border:none;background:none;cursor:default;flex-shrink:0}
+.toggle-btn img{width:100%;height:100%;object-fit:contain}
+.toggle-btn .on{display:none}
+.toggle-btn[data-state="on"] .on{display:block}
+.toggle-btn[data-state="on"] .off{display:none}
+.cb-header__notice{font-size:clamp(14px,1.25vw,18px);color:#fff;line-height:1.5;text-align:center;overflow-wrap:anywhere}
+.cb-header__notice a{color:#469cff}
+.btn-share{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:10px 16px;background:#fff;border:none;border-radius:50px;font-size:15px;font-weight:500;color:#111;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:opacity .2s}
+.btn-share img{width:20px;height:20px}
+
+/* ===== KV ===== */
+.kv{position:relative;margin-top:var(--hdr-h);height:calc(var(--vh,1vh) * 100 - var(--hdr-h));min-height:560px;overflow:hidden;z-index:3;background:#000}
+.kv__visual{position:absolute;inset:0;overflow:hidden}
+.js .kv__visual{opacity:0;transition:opacity .8s ease}
+.js .kv__visual.is-ready{opacity:1}
+.kv__stage{position:absolute;left:50%;top:0;height:100%;width:min(100%,1800px);transform:translateX(-50%);overflow:hidden}
+.kv__imgbox{position:absolute;left:50%;top:35%;width:max(100%, calc(max(var(--vh,1vh) * 100 - var(--hdr-h), 560px) * 1.7772));aspect-ratio:1372 / 772;transform:translate(-50%,-35%)}
+.kv__imgbox img{display:block;width:100%;height:100%;max-width:none}
+.kv__eye{position:absolute;width:6.5%;aspect-ratio:1;border-radius:50%;pointer-events:none;background:radial-gradient(circle, rgba(255,250,235,1) 0%, rgba(255,200,110,.9) 16%, rgba(255,140,50,.5) 36%, rgba(255,110,30,.18) 55%, rgba(255,100,30,0) 72%);filter:blur(1.5px);animation:eyeGlow 2.8s ease-in-out infinite}
+.kv__eyes{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+.js .kv__eyes{opacity:0;transition:opacity 1.2s ease}
+.js .kv__visual.is-eyes .kv__eyes{opacity:1}
+.kv__eye--l{left:54.5%;top:23.7%}
+.kv__eye--r{left:60.25%;top:28.75%;animation-delay:.4s}
+.kv__flat{display:none;position:absolute;left:0;top:0;width:112%;height:auto;max-width:none}
+.kv__side{--s:max(0px, calc((100% - 1800px) / 2));position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg, #000 0%, #000 var(--s), rgba(0,0,0,.8) calc(var(--s) + 3%), rgba(0,0,0,.45) calc(var(--s) + 8%), rgba(0,0,0,.15) calc(var(--s) + 13%), rgba(0,0,0,0) calc(var(--s) + 18%), rgba(0,0,0,0) calc(100% - var(--s) - 18%), rgba(0,0,0,.15) calc(100% - var(--s) - 13%), rgba(0,0,0,.45) calc(100% - var(--s) - 8%), rgba(0,0,0,.8) calc(100% - var(--s) - 3%), #000 calc(100% - var(--s)), #000 100%)}
+.kv__fade{position:absolute;left:0;right:0;bottom:0;height:50%;pointer-events:none;background:linear-gradient(180deg, rgba(4,6,15,0) 0%, rgba(4,6,15,.72) 55%, var(--bg) 100%)}
+.kv__lockup{position:absolute;left:0;right:0;bottom:clamp(48px,calc(var(--vh,1vh) * 7),96px);z-index:3;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,calc(var(--vh,1vh) * 1.6),18px);padding:0 20px;text-align:center}
+.kv__logos{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(4px,.5vw,8px)}
+.kv__logos .logo-bbh{height:clamp(48px,5vw,76px);width:auto;margin:-8px -12px}
+.kv__logos .x{font-size:clamp(16px,1.4vw,22px);color:rgba(255,255,255,.7)}
+.kv__logos .logo-pica{height:clamp(28px,2.6vw,40px);width:auto}
+.kv__title{position:relative;isolation:isolate}
+.kv__title-dim{position:absolute;left:50%;top:50%;width:140%;height:200%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center, rgba(0,0,0,.72) 0%, rgba(0,0,0,.5) 35%, rgba(0,0,0,.18) 58%, transparent 72%);filter:blur(8px);pointer-events:none;z-index:-1}
+.kv__title-text{display:block;filter:drop-shadow(0 0 1px #0b1226) drop-shadow(0 0 1px #0b1226) drop-shadow(0 2px 1px #0b1226) drop-shadow(0 4px 8px rgba(0,0,0,.85));font-family:'VITRO_CORE_TTF','Black Han Sans',sans-serif;font-weight:400;font-size:clamp(24px,7.2vw,64px);line-height:1.2;letter-spacing:-.01em;white-space:nowrap;background:linear-gradient(100deg,#f3d6ee 0%,#f4eefb 22%,#f1f2fc 50%,#e9eefc 75%,#dde6fb 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kv__desc{position:relative;z-index:2;font-size:clamp(15px,1.25vw,19px);line-height:1.6;color:#e9ecf5;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.kv__chips{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 32px;padding:12px clamp(48px,7vw,120px);font-size:clamp(14px,1.05vw,16px);font-weight:600;color:#f4f1ea;text-shadow:0 1px 3px rgba(0,0,0,.8);background:linear-gradient(90deg, rgba(4,6,15,0) 0%, rgba(4,6,15,.6) 20%, rgba(4,6,15,.6) 80%, rgba(4,6,15,0) 100%)}
+.kv__chips::before,.kv__chips::after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg, rgba(143,166,212,0) 0%, rgba(143,166,212,.8) 35%, rgba(255,170,90,.8) 65%, rgba(255,170,90,0) 100%)}
+.kv__chips::before{top:0}
+.kv__chips::after{bottom:0}
+.kv__chip{display:inline-flex;align-items:center;gap:8px}
+.kv__chip .c-blue{color:#a9bdf0}
+.kv__chip .c-orange{color:#ffb46a}
+.kv__cta{display:flex;justify-content:center;margin-top:clamp(10px,calc(var(--vh,1vh) * 1.4),16px)}
+
+/* KV CTA (gloss) */
+.btn-gloss{display:inline-block;cursor:pointer;position:relative;border-radius:100px;background-color:#415aa6;background-image:linear-gradient(180deg, #809add 0%, #4b65b4 42%, #2a3f80 78%, #182552 100%);transition:all .2s ease;box-shadow:inset 0 .3rem .9rem rgba(190,215,255,.3), inset 0 -.1rem .3rem rgba(0,0,0,.7), inset 0 -.4rem .9rem rgba(140,180,255,.45), 0 3rem 3rem rgba(0,0,0,.3), 0 1rem 1rem -.6rem rgba(0,0,0,.8)}
+.btn-gloss__in{display:block;position:relative;overflow:hidden;border-radius:inherit;padding:clamp(18px,1.6vw,24px) clamp(48px,4vw,64px);font-size:clamp(18px,1.5vw,23px);font-weight:600;color:#fff;text-shadow:0 0 1px rgba(11,18,38,.8), 0 1px 1px rgba(11,18,38,.8), 0 2px 4px rgba(11,18,38,.6)}
+.btn-gloss__light{position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse 34% 26% at 50% 0%, rgba(255,236,200,.95) 0%, rgba(255,190,110,.6) 45%, rgba(255,150,60,0) 100%), radial-gradient(ellipse 70% 55% at 55% 0%, rgba(255,170,90,.75) 0%, rgba(255,120,40,.35) 45%, rgba(255,110,30,0) 75%);box-shadow:inset 0 2px 2px -1px rgba(255,190,120,.9)}
+.btn-gloss__hot{position:absolute;left:30%;right:30%;top:-2px;height:5px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at center, rgba(255,245,225,1) 0%, rgba(255,190,110,.7) 40%, rgba(255,150,60,0) 100%);filter:blur(1.5px)}
+.btn-gloss__arc{position:absolute;left:-15%;right:-15%;bottom:25%;top:-100%;border-radius:50%;background-color:rgba(255,255,255,.12);transition:all .3s ease}
+.btn-gloss__shine{position:absolute;left:6%;right:6%;top:12%;bottom:40%;border-radius:22px 22px 0 0;box-shadow:inset 0 10px 8px -10px rgba(255,255,255,.8);background:linear-gradient(180deg, rgba(255,255,255,.3) 0%, rgba(0,0,0,0) 50%, rgba(0,0,0,0) 100%);transition:all .3s ease}
+.btn-gloss__txt{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;line-height:1.2;transition:all .2s ease;transform:translateY(2%);color:#fff}
+
+/* Content button (glow) */
+.btn-glow{display:inline-block;cursor:pointer;border:solid 4px #121a30;border-top:none;border-radius:14px;position:relative;box-shadow:0 4px 10px #00000062, 0 10px 40px -10px #000000a6, 0 12px 45px -15px #00000071;transition:all .3s ease}
+.btn-glow__in{display:flex;align-items:center;gap:12px;padding:15px 30px;line-height:1.2;font-size:clamp(17px,1.4vw,22px);font-weight:600;letter-spacing:1px;border-bottom:solid 3px #2d3d66;border-radius:10px;background:linear-gradient(180deg, #8499c8 0%, #51679c 42%, #2d3d66 78%, #1b2647 100%);box-shadow:inset 0 2px 4px rgba(255,255,255,.35), inset 0 -3px 8px rgba(255,255,255,.18);color:#fff;text-shadow:0 0 1px #0b1226, 0 1px 1px #0b1226, 0 2px 3px #0b1226}
+
+/* ===== Content background ===== */
+.bg-wrap{position:relative;overflow:hidden;background:linear-gradient(rgba(0,0,0,.68), rgba(0,0,0,.68)), url('assets/images/bg_center.webp') center top / cover no-repeat, #000}
+.bg-wrap__sat{position:absolute;inset:0;pointer-events:none;background:#808080;mix-blend-mode:saturation;opacity:.5}
+.bg-wrap__topdim{position:absolute;top:0;left:0;right:0;height:calc(var(--bar-top) + var(--bar-h) + 120px);pointer-events:none;background:linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.35) 40%, rgba(0,0,0,0) 100%)}
+.side-dim{position:absolute;inset:0;pointer-events:none;background:var(--side-dim)}
+.bar-cover{position:absolute;top:0;left:0;right:0;height:calc(var(--bar-top) + var(--bar-h));background:var(--bg);pointer-events:none}
+
+/* 3D bar */
+.bar-3d{position:absolute;top:var(--bar-top);left:0;right:0;pointer-events:none}
+.bar-3d__face{position:relative;height:var(--bar-h);overflow:hidden}
+.bar-3d__face img{display:block;width:100%;height:auto;max-width:none;mix-blend-mode:screen;filter:grayscale(1) brightness(.32)}
+.bar-3d__face::before{content:"";position:absolute;inset:0;background:#7f9fc6;mix-blend-mode:color;opacity:.28;z-index:1}
+.bar-3d__face::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%);z-index:1}
+.bar-3d__edge{height:3px;background:linear-gradient(180deg,#1a1a1a,#000)}
+.bar-3d__shadow{height:clamp(28px,3vw,48px);background:linear-gradient(180deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,.35) 40%, rgba(0,0,0,0) 100%)}
+.bar-3d .side-dim{z-index:2}
+
+/* ===== Section common ===== */
+.section{position:relative}
+.inner{position:relative;z-index:2;max-width:1080px;margin:0 auto}
+.head{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;margin-bottom:clamp(22px,2.4vw,34px)}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-weight:700;font-size:15px;letter-spacing:.3em;color:#9a9a9a}
+.eyebrow::before,.eyebrow::after{content:"";width:clamp(20px,3vw,40px);height:1px;background:linear-gradient(90deg,transparent,#9a9a9a)}
+.eyebrow::after{background:linear-gradient(270deg,transparent,#9a9a9a)}
+.head h2{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;font-size:clamp(28px,3.4vw,42px);line-height:1.3;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.6), 0 4px 24px rgba(0,0,0,.6)}
+.head__sub{font-size:clamp(15px,1.1vw,17px);line-height:1.7;color:#c3c7d6}
+.panel-h{border:clamp(16px,1.6vw,24px) solid transparent;border-image:var(--frame-h) 72 fill / clamp(16px,1.6vw,24px) stretch}
+.note{font-size:14px;line-height:1.6;color:#9a9a9a}
+
+/* ===== Mission ===== */
+.section--mission{padding:calc(var(--bar-top) + var(--bar-h) + clamp(84px,8vw,130px)) 20px clamp(52px,5.4vw,80px)}
+.mission__mini{position:absolute;z-index:3;pointer-events:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55));width:clamp(0px, calc((100vw - 1399px) * 1000), var(--w))}
+.mission__mini img{display:block;width:100%;height:auto}
+.mission__mini span{position:absolute;inset:0}
+.mission__mini--l{--w:315px;left:max(calc((min(100vw - 40px, 1080px) - 100vw) / 2), -16vw, -260px);top:clamp(150px,14vw,220px);transform:translate(0,-250px) rotate(-6deg);animation:miniFloat 4s ease-in-out infinite}
+.mission__mini--l span{background:linear-gradient(90deg, rgba(0,0,0,.52) 0%, rgba(0,0,0,.28) 35%, rgba(0,0,0,0) 70%);-webkit-mask:url('assets/images/mini.webp') center / 100% 100% no-repeat;mask:url('assets/images/mini.webp') center / 100% 100% no-repeat}
+.mission__mini--r{--w:310px;right:max(calc((min(100vw - 40px, 1080px) - 100vw) / 2), -16vw, -260px);bottom:clamp(-380px,-19vw,-180px);transform:translate(115px,0) rotate(6deg);animation:miniFloat 4.6s ease-in-out -1.8s infinite}
+.mission__mini--r span{background:linear-gradient(270deg, rgba(0,0,0,.52) 0%, rgba(0,0,0,.28) 35%, rgba(0,0,0,0) 70%), linear-gradient(0deg, rgba(0,0,0,.54) 0%, rgba(0,0,0,.26) 35%, rgba(0,0,0,0) 65%);-webkit-mask:url('assets/images/mini2.webp') center / 100% 100% no-repeat;mask:url('assets/images/mini2.webp') center / 100% 100% no-repeat}
+.missions{display:flex;flex-direction:column;gap:clamp(14px,1.6vw,20px)}
+.mission{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 32px;padding:clamp(28px,3vw,40px) clamp(24px,3.4vw,52px);overflow:hidden}
+.mr__body{position:relative;z-index:1;flex:1 1 300px;min-width:0;text-align:left}
+.mission--2 .mr__body{flex-basis:360px}
+.mr__label{font-size:14px;font-weight:700;letter-spacing:.2em;color:#b8b8b8}
+.mr__title{margin-top:10px;font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.4;color:#fff}
+.mission--2 .mr__title{font-size:clamp(15px,4.6vw,26px);white-space:nowrap}
+.mr__headline{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;justify-content:flex-start}
+.mr__headline em{font-style:normal;background:linear-gradient(180deg,#ffffff 0%,#eef3ff 35%,#a9c0f5 65%,#6f8fe0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mr__amount{font-weight:900;font-size:clamp(40px,4.4vw,60px);line-height:1.15}
+.mr__unit{font-size:16px;font-weight:700;color:#f4f1ea}
+.mr__unit span{color:#8fa9ec}
+.mission--2 .mr__headline{margin-top:6px}
+.mr__bonus{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-size:clamp(30px,3.2vw,44px);line-height:1.2}
+.mr__side{position:relative;z-index:1;flex:0 1 auto;margin:0}
+.mission--1 .mr__side{width:clamp(220px,26vw,290px)}
+.coupon-wrap{position:relative;display:block}
+.coupon-wrap .coupon-img{display:block;width:100%;height:auto}
+.coupon-wrap .coupon-logo{position:absolute;top:-12%;right:-4%;width:30%;border-radius:22%;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.mr__note{position:relative;z-index:1;flex:1 1 100%;margin-top:clamp(-16px,-1.2vw,-8px);margin-bottom:clamp(-24px,-1.8vw,-12px);text-align:center}
+.mr__prizes{position:relative;z-index:1;max-width:420px;margin:20px 0 0;padding:0;list-style:none;text-align:left;display:flex;flex-direction:column;gap:8px}
+.mr__prizes li{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14)}
+.mr__prizes li.is-top{background:linear-gradient(90deg, rgba(170,170,170,.22), rgba(170,170,170,.06));border-color:rgba(170,170,170,.5)}
+.mr__prizes b{flex:0 0 64px;font-weight:900;font-size:17px;color:#e3e6ef}
+.mr__prizes li.is-top b{color:#d4d4d4}
+.mr__prizes span{font-size:16px;font-weight:500;color:#fff}
+.mr__prizes li.is-top span{font-weight:700}
+.mission--2 .mr__side{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:340px;align-self:center}
+.mr__prize-img{display:block;inset:0;width:100%;height:auto;object-fit:cover;border-radius:12px}
+.mission__done{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;background:rgba(3,5,12,.72);border-radius:14px}
+.mission.is-done .mission__done{display:flex}
+.mission__stamp{transform:rotate(-3.2deg);padding:16px clamp(36px,5vw,64px);border-radius:12px;border:2px solid transparent;background:linear-gradient(#0a1024,#0a1024) padding-box, linear-gradient(90deg,#b8b8b8,#9a9a9a) border-box;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.mission__stamp b{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;font-size:clamp(22px,2.2vw,30px);color:#fff}
+.winner{position:relative;z-index:1;flex:1 1 100%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:clamp(4px,1vw,12px);margin-bottom:clamp(-24px,-1.8vw,-12px);text-align:center}
+.winner__label{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px .3em;text-align:center}
+.winner__label span{white-space:nowrap}
+.winner .note{word-break:keep-all}
+.winner .btn-glow{max-width:100%}
+
+/* ===== How to ===== */
+.section--howto{padding:clamp(52px,5.4vw,80px) 20px}
+.section--howto .inner{max-width:1360px}
+.howto__fade{position:absolute;left:0;right:0;bottom:0;height:clamp(140px,14vw,240px);pointer-events:none;background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.6) 55%, #000 100%)}
+.cards{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(14px,1.6vw,22px)}
+.card{position:relative;display:flex;flex-direction:column;padding:0;border:clamp(16px,1.6vw,22px) solid transparent;border-image:var(--frame-v) 64 fill / clamp(16px,1.6vw,22px) stretch;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.card__body{flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,calc(var(--vh,1vh) * 1.8),20px);padding:clamp(20px,calc(var(--vh,1vh) * 3),32px) clamp(18px,1.8vw,28px);text-align:center;background:radial-gradient(ellipse 75% 110% at 50% 0%,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%),url('assets/images/grunge-light2.webp') 0 0 / 320px repeat}
+.card__step{margin-top:clamp(-18px,-1.2vw,-10px);font-size:clamp(24px,2vw,30px);font-weight:800;letter-spacing:.16em;color:#b8b8b8}
+.card__img{display:block;width:min(100%,260px);height:auto;aspect-ratio:310/233;object-fit:contain}
+.card__txt{display:flex;flex-direction:column;align-items:center;gap:8px}
+.card__title{font-size:clamp(18px,1.45vw,22px);font-weight:800;line-height:1.35;color:#fff}
+.card__desc{font-size:clamp(14px,1vw,16px);font-weight:500;line-height:1.6;color:#c3c7d6;text-wrap:pretty}
+
+/* ===== Mileage ===== */
+.section--mileage{overflow:hidden;padding:calc(var(--bar-top) + var(--bar-h) + clamp(52px,5.4vw,80px)) 20px clamp(72px,7vw,110px);background:linear-gradient(rgba(0,0,0,.3), rgba(0,0,0,.3)), url('assets/images/bg_tex.webp') center top / 1200px auto repeat, #000}
+.section--mileage .bar-cover{background:#000;z-index:1}
+.section--mileage .bar-3d{z-index:1}
+.muse{position:relative;display:grid;grid-template-columns:44% 1fr;align-items:center;gap:clamp(24px,3vw,44px);padding:clamp(20px,2.4vw,32px)}
+.muse__img{position:relative;border-radius:10px;overflow:hidden}
+.muse__img img{width:100%;height:auto}
+.muse__body{position:relative;display:flex;flex-direction:column;gap:18px;text-align:left;padding:0 clamp(4px,1vw,12px) 4px}
+.muse__lead{font-size:clamp(16px,1.3vw,19px);font-weight:700;line-height:1.6;color:#fff}
+.muse__notes{padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.6;color:#a9afc4}
+.muse__btn{align-self:flex-start}
+.mo-only{display:none}
+
+/* ===== Notice ===== */
+.notice{position:relative;padding:clamp(48px,5vw,72px) 20px clamp(80px,7vw,110px);background:var(--bg);border-top:1px solid rgba(255,255,255,.06)}
+.notice .inner{max-width:900px}
+.notice h3{display:flex;align-items:center;gap:10px;font-size:clamp(20px,1.8vw,24px);font-weight:700;color:#fff;margin-bottom:20px}
+.notice h3 svg{width:24px;height:24px;color:#9a9a9a}
+.notice ul{padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.notice li{display:flex;gap:8px;font-size:15px;line-height:1.65;color:#a9afc4}
+.notice li::before{content:"·"}
+.notice li a{color:#d4d4d4;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== Share modal ===== */
+.share-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:2100;padding:20px}
+.share-modal.is-open{display:flex}
+.share-modal__dialog{position:relative;width:100%;max-width:420px;padding:32px 24px 28px;background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:shareModalIn .18s ease-out}
+.share-modal__close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:none;background:transparent;cursor:pointer;font-size:26px;color:#555;border-radius:50%}
+.share-modal h2{color:#111;font-size:20px;font-weight:800;text-align:center;margin:0 0 24px}
+.share-modal__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.share-item{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 4px;background:transparent;border:none;cursor:pointer;border-radius:12px}
+.share-item i{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.share-item i svg{width:28px;height:28px}
+.share-item em{font-style:normal;font-size:13px;font-weight:600;color:#333}
+.share-item--kakao i{background:#fee500;color:#181600}
+.share-item--facebook i{background:#1877f2}
+.share-item--twitter i{background:#000}
+.share-item--naver i{background:#03c75a}
+.share-item--instagram i{background:linear-gradient(135deg,#feda75 0%,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5 100%)}
+.share-item--copy i{background:#2c2c32}
+
+.copy-toast{position:fixed;left:50%;top:calc(var(--hdr-h) + 12px);transform:translate(-50%,12px);background:#fff;color:#111;font-size:16px;font-weight:700;padding:14px 22px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;pointer-events:none;z-index:2000;transition:opacity .2s, transform .2s;white-space:nowrap}
+.copy-toast.is-show{opacity:1;transform:translate(-50%,0)}
+
+.mobile-fab{display:none;position:fixed;right:16px;bottom:max(20px, env(safe-area-inset-bottom, 0px));z-index:1800;flex-direction:column;gap:10px}
+.mobile-fab button{width:52px;height:52px;border:none;border-radius:50%;background:#fff;color:#111;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.28);cursor:pointer;padding:0}
+.mobile-fab button img{width:24px;height:24px}
+.mobile-fab .btn-top{background:#f0f0f2;font-size:13px;font-weight:800}
+
+/* ===== Keyframes ===== */
+@keyframes miniFloat{0%,100%{translate:0 0}50%{translate:0 -18px}}
+@keyframes eyeGlow{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.75)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}}
+@keyframes shareModalIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+
+/* ===== Tablet ===== */
+@media (max-width:1024px){
+  .cb-header{padding:10px 0}
+}
+
+
+/* ===== Mobile ===== */
+@media (max-width:768px){
+  :root{--hdr-h:64px}
+  .cb-header{padding:12px 0}
+  .cb-header__notice{font-size:clamp(12px,3.6vw,17px)}
+  .toggle-btn,.btn-share{display:none}
+  .kv{min-height:520px}
+  .kv__stage{display:none}
+  .kv__flat{display:block}
+  .kv__fade{height:62%}
+  .mission__mini{display:none}
+  .mr__body{text-align:center}
+  .mr__headline{justify-content:center}
+  .mr__side{margin:0 auto}
+  .mr__prizes{margin:20px auto 0}
+  .mission--2 .mr__side{width:min(100%,360px) !important}
+  .winner__label{flex-direction:column}
+  .btn-glow__in{padding:15px 22px}
+  .muse{grid-template-columns:1fr}
+  .muse__body{text-align:center}
+  .muse__btn{align-self:center}
+  .mo-only{display:inline}
+  .mobile-fab{display:flex}
+}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}[data-reveal]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Header -->
+  <header class="cb-header" id="top">
+    <div class="cb-header__inner">
+      <div class="cb-header__notice-wrap">
+        <button class="toggle-btn" type="button" id="pcRoomToggle" data-state="off" aria-label="PC방 모드 토글">
+          <img class="off" src="assets/images/off=off.webp" alt="PC방 모드 OFF">
+          <img class="on" src="assets/images/off=on.webp" alt="PC방 모드 ON">
+        </button>
+        <p class="cb-header__notice">본 이벤트는 <a href="https://picaplay.com/pcbang/main.do" target="_blank" rel="noopener noreferrer"><u>피카플레이 가맹 PC방</u></a>에서 참여 가능합니다.</p>
+      </div>
+      <button class="btn-share js-share-open" type="button" id="btnShare" aria-label="공유하기">
+        <img src="assets/images/share_icon.svg" alt="">
+        <span>공유하기</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- KV -->
+    <section class="kv" id="kv">
+      <h1 class="blind">베어브릭 히어로즈 PC방 혜택</h1>
+      <div class="kv__visual">
+        <div class="kv__stage">
+          <div class="kv__imgbox">
+            <img src="assets/images/kv.webp" alt="눈 덮인 기지 위로 뛰어오르는 메탈 베어브릭 히어로와 선물 상자" fetchpriority="high">
+            <span class="kv__eyes" aria-hidden="true">
+              <span class="kv__eye kv__eye--l"></span>
+              <span class="kv__eye kv__eye--r"></span>
+            </span>
+          </div>
+        </div>
+        <img class="kv__flat" src="assets/images/kv_mo.webp" alt="눈 덮인 기지 위로 뛰어오르는 메탈 베어브릭 히어로와 선물 상자">
+        <div class="kv__side" aria-hidden="true"></div>
+        <div class="kv__fade" aria-hidden="true"></div>
+      </div>
+
+      <div class="kv__lockup">
+        <p class="kv__logos">
+          <img class="logo-bbh" src="assets/images/logo_bbh.webp" alt="베어브릭 히어로즈">
+          <span class="x" aria-hidden="true">×</span>
+          <img class="logo-pica" src="assets/images/logo_pica.svg" alt="피카플레이">
+          <span class="blind">이벤트</span>
+        </p>
+        <h2 class="kv__title">
+          <span class="kv__title-dim" aria-hidden="true"></span>
+          <span class="kv__title-text">히어로의 즐거움은 두 배!<br>PC방에서 마일리지까지!</span>
+        </h2>
+        <p class="kv__desc">피카 PC방에서 베어브릭 히어로즈를 플레이하고,<br>특별한 마일리지 보상을 받아보세요.</p>
+        <div class="kv__chips">
+          <span class="kv__chip"><b class="c-blue">기간</b>12/18(금) ~ 1/17(일)</span>
+          <span class="kv__chip"><b class="c-orange">대상</b>피카플레이 회원</span>
+        </div>
+        <div class="kv__cta">
+          <a class="btn-gloss" href="https://store.steampowered.com/app/5220670/BERBRICK_HEROES/?l=koreana" target="_blank" rel="noopener noreferrer">
+            <span class="btn-gloss__in">
+              <span class="btn-gloss__light" aria-hidden="true"></span>
+              <span class="btn-gloss__hot" aria-hidden="true"></span>
+              <span class="btn-gloss__arc" aria-hidden="true"></span>
+              <span class="btn-gloss__shine" aria-hidden="true"></span>
+              <span class="btn-gloss__txt">지금 플레이</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-wrap">
+      <div class="bg-wrap__sat" aria-hidden="true"></div>
+      <div class="bg-wrap__topdim" aria-hidden="true"></div>
+      <div class="side-dim" aria-hidden="true"></div>
+      <div class="bar-cover" aria-hidden="true"></div>
+      <div class="bar-3d" aria-hidden="true">
+        <div class="bar-3d__face"><img src="assets/images/bar_yellow.svg" alt=""></div>
+        <div class="bar-3d__edge"></div>
+        <div class="bar-3d__shadow"></div>
+        <span class="side-dim"></span>
+      </div>
+
+      <!-- MISSION -->
+      <section class="section section--mission" id="mission">
+        <div class="inner">
+          <div class="head" data-reveal>
+            <span class="eyebrow">MISSION</span>
+            <h2>PC방에서 플레이하고,<br> 매일 보상을 쟁탈하라!</h2>
+          </div>
+
+          <div class="mission__mini mission__mini--l" aria-hidden="true"><img src="assets/images/mini.webp" alt=""><span></span></div>
+          <div class="mission__mini mission__mini--r" aria-hidden="true"><img src="assets/images/mini2.webp" alt=""><span></span></div>
+
+          <div class="missions">
+            <article class="mission mission--1 panel-h" data-mission="1" data-reveal>
+              <div class="mr__body">
+                <p class="mr__label">혜택 01</p>
+                <h3 class="mr__title">1일 1회 60분 플레이 시</h3>
+                <p class="mr__headline"><em class="mr__amount">3,000M</em><span class="mr__unit">지급 <span>(선착순)</span></span></p>
+              </div>
+              <div class="mr__side">
+                <span class="coupon-wrap">
+                  <img class="coupon-img" src="assets/images/mileage_coupon.webp" alt="3,000 마일리지">
+                  <img class="coupon-logo" src="assets/images/bbh_app.webp" alt="" aria-hidden="true">
+                </span>
+              </div>
+              <p class="mr__note note">※ 본 이벤트는 스팀(Steam)을 통해 실행한 베어브릭 히어로즈의 플레이 시간만 인정됩니다.</p>
+              <div class="mission__done"><span class="mission__stamp"><b>오늘 완료한 미션</b></span></div>
+            </article>
+
+            <article class="mission mission--2 panel-h" data-mission="2" data-reveal>
+              <div class="mr__body" id="m2Body">
+                <p class="mr__label">혜택 02</p>
+                <h3 class="mr__title">이벤트 기간 동안 PC방에서<br>가장 많은 플레이 시간을 기록하면</h3>
+                <p class="mr__headline"><em class="mr__bonus">추가 보상 지급!</em></p>
+                <ol class="mr__prizes">
+                  <li class="is-top"><b>1등</b><span>에어팟 5</span></li>
+                  <li><b>2~3등</b><span>문화상품권 5만원권</span></li>
+                  <li><b>4~10등</b><span>맘스터치 2만원 쿠폰</span></li>
+                </ol>
+              </div>
+              <div class="mr__side" id="m2Side">
+                <img class="mr__prize-img" id="m2Img" src="assets/images/prize.webp" alt="혜택 02 경품">
+              </div>
+              <div class="mission__done"><span class="mission__stamp"><b>랭킹 집계 완료</b></span></div>
+              <div class="winner">
+                <a class="btn-glow" href="https://blog.naver.com/playcraftbox" target="_blank" rel="noopener noreferrer">
+                  <span class="btn-glow__in"><span class="winner__label"><span>크래프트박스 블로그</span><span>바로가기</span></span></span>
+                </a>
+                <p class="note">※ 당첨자는 이벤트 종료 후 크래프트박스 블로그에서 발표됩니다.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW TO PLAY -->
+      <section class="section section--howto" id="howto">
+        <div class="howto__fade" aria-hidden="true"></div>
+        <div class="inner">
+          <div class="head" data-reveal>
+            <span class="eyebrow">HOW TO PLAY</span>
+            <h2>이벤트 참여방법</h2>
+            <p class="head__sub">PC방 참여방법</p>
+          </div>
+          <div class="cards">
+            <article class="card" data-reveal>
+              <div class="card__body">
+                <p class="card__step">STEP 01</p>
+                <img class="card__img" src="assets/images/howto-1.webp" alt="피카 PC방 좌석의 피카플레이 로그인 화면">
+                <div class="card__txt">
+                  <h3 class="card__title">피카플레이 회원으로 로그인</h3>
+                  <p class="card__desc">피카 PC방 좌석에서<br>피카플레이 회원으로 로그인하세요.</p>
+                </div>
+              </div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__body">
+                <p class="card__step">STEP 02</p>
+                <img class="card__img" src="assets/images/howto-2.webp" alt="PC 모니터 게임 플레이 화면">
+                <div class="card__txt">
+                  <h3 class="card__title">베어브릭 히어로즈<br>1시간 이상 플레이</h3>
+                  <p class="card__desc">하루 1시간 이상 플레이하면 미션 달성.<br>소진 시까지 누적 보상 획득 가능.</p>
+                </div>
+              </div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__body">
+                <p class="card__step">STEP 03</p>
+                <img class="card__img" src="assets/images/howto-3.webp" alt="마일리지 보상 확인 화면">
+                <div class="card__txt">
+                  <h3 class="card__title">마일리지 보상 확인</h3>
+                  <p class="card__desc">피카플레이 APP 또는 크래프트박스<br>마이페이지에서 지급 내역을 확인하세요.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- MILEAGE -->
+      <section class="section section--mileage" id="mileage">
+        <div class="side-dim" aria-hidden="true"></div>
+        <div class="bar-cover" aria-hidden="true"></div>
+        <div class="bar-3d" aria-hidden="true">
+          <div class="bar-3d__face"><img src="assets/images/bar_yellow.svg" alt=""></div>
+          <div class="bar-3d__edge"></div>
+          <div class="bar-3d__shadow"></div>
+          <span class="side-dim"></span>
+        </div>
+        <div class="inner">
+          <div class="head" data-reveal>
+            <span class="eyebrow">MILEAGE</span>
+            <h2>마일리지 사용처</h2>
+          </div>
+          <div class="muse panel-h" data-reveal>
+            <div class="muse__img"><img src="assets/images/mileage_use.webp" width="1670" height="823" alt="피카 가맹 PC방에서 피카플레이 마일리지로 먹거리 결제, 피카플레이 상품권 교환소에서 컬처랜드 모바일 문화상품권으로 교환" loading="lazy"></div>
+            <div class="muse__body">
+              <p class="muse__lead">피카 가맹 PC방에서<br class="mo-only"> 요금제 및 먹거리 결제<br>크래프트박스 또는<br class="mo-only"> 피카플레이 APP에서 모바일<br class="mo-only"> 문화상품권으로 교환</p>
+              <ul class="muse__notes">
+                <li>· 미션으로 지급되는 마일리지의<br class="mo-only"> 유효기간은 90일 입니다.</li>
+                <li>· 일부 매장에서는 마일리지 사용이<br class="mo-only"> 제한 될 수 있습니다.</li>
+              </ul>
+              <a class="btn-glow muse__btn" target="_blank" rel="noopener noreferrer" href="https://ics.mediaweb.co.kr/_event/20231115_picapayGuide/picapay.html"><span class="btn-glow__in">PC방 사용 가이드</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- NOTICE -->
+    <section class="notice" id="notice">
+      <div class="inner">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.1"></path></svg>
+          꼭 확인하세요!
+        </h3>
+        <ul>
+          <li><span>본 이벤트는 피카플레이 회원 전용 이벤트입니다. <a href="https://blog.naver.com/playcraftbox/223126575684" target="_blank" rel="noopener noreferrer">연동방법</a></span></li>
+          <li><span>본 이벤트는 피카 PC방에서 참여 가능하며, 중복 참여는 불가합니다.</span></li>
+          <li><span>본 이벤트는 PC방에서 피카플레이 계정으로 로그인 후 참여가 가능합니다.</span></li>
+          <li><span>본 이벤트는 계정당 1일 1회, 마일리지 소진 시까지 참여 가능합니다.</span></li>
+          <li><span>본 이벤트는 마일리지 소진 현황에 따라 조기 종료 또는 연장될 수 있습니다.</span></li>
+          <li><span>이벤트 참여 전 크래프트박스 → 혜택박스 → 미션상세팝업 내 이벤트 참여 가능 여부를 확인해 주세요.</span></li>
+          <li><span>게임 플레이 시간 반영은 최대 30분 정도의 지연 시간이 발생할 수 있습니다.</span></li>
+          <li><span>지급받은 마일리지는 90일의 유효기간 경과 시 자동 소멸됩니다.</span></li>
+          <li><span>이벤트 종료 표기는 실시간으로 반영되지 않을 수 있습니다.</span></li>
+          <li><span>부정한 방법으로 이벤트에 참여한 이력이 확인될 경우 지급된 보상이 회수 될 수 있습니다.</span></li>
+          <li><span>미션 마일리지 오프라인 사용은 ‘마일리지 가맹PC방’에서 먹거리, 요금제 구매 시 사용 가능합니다.</span></li>
+          <li><span>미션 마일리지 온라인 사용은 피카플레이 APP 또는 크래프트박스 혜택박스에서 모바일 문화상품권으로 교환 가능합니다.</span></li>
+          <li><span>이벤트 관련 문의 및 불편사항은 피카플레이 또는 크래프트박스 고객센터 1:1 문의를 이용해 주세요.</span></li>
+          <li><span>실물 경품 당첨자는 이벤트 종료 후 크래프트박스 공식 블로그를 통해 발표됩니다.</span></li>
+          <li><span>5만원 이상의 경품에 당첨된 인원은 제세공과금 처리를 위해 신분증 사본 제출이 필요합니다.</span></li>
+          <li><span>경품 이벤트의 경우 이벤트 종료 후 약 1개월 이내 지급될 예정입니다.</span></li>
+          <li><span>본 이벤트는 스팀(Steam)을 통해 게임을 실행한 경우에만 참여할 수 있으며, 전용 런처를 통한 플레이는 이벤트 참여로 인정되지 않습니다.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Share modal -->
+  <div id="shareModal" class="share-modal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="share-modal__dialog" role="document">
+      <button type="button" class="share-modal__close" id="shareModalClose" aria-label="닫기">×</button>
+      <h2 id="shareModalTitle">공유하기</h2>
+      <div class="share-modal__grid">
+        <button type="button" class="share-item share-item--kakao" data-share="kakao" aria-label="카카오톡으로 공유"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.830 1.86 5.32 4.66 6.73L5.5 21.5l4.2-2.47c.76.11 1.54.17 2.3.17 5.52 0 10-3.58 10-8S17.52 3 12 3z"></path></svg></i><em>카카오톡</em></button>
+        <button type="button" class="share-item share-item--facebook" data-share="facebook" aria-label="페이스북으로 공유"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5v3.1h2.6V21h3.4z"></path></svg></i><em>페이스북</em></button>
+        <button type="button" class="share-item share-item--twitter" data-share="twitter" aria-label="트위터(X)로 공유"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.750H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"></path></svg></i><em>트위터</em></button>
+        <button type="button" class="share-item share-item--naver" data-share="naver" aria-label="네이버 블로그로 공유"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.91 12.03 9.94 6H6v12h4.090v-6.030L14.06 18H18V6h-4.09z"></path></svg></i><em>네이버블로그</em></button>
+        <button type="button" class="share-item share-item--instagram" data-share="instagram" aria-label="인스타그램 공유용 URL 복사"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></i><em>인스타그램</em></button>
+        <button type="button" class="share-item share-item--copy" data-share="copy" aria-label="URL 복사"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></i><em>URL 복사</em></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="copyToast" class="copy-toast" role="status" aria-live="polite">클립보드에 복사되었습니다.</div>
+
+  <div class="mobile-fab" role="group" aria-label="모바일 플로팅 버튼">
+    <button class="js-share-open" type="button" id="btnShareFloating" aria-label="공유하기"><img src="assets/images/share_icon.svg" alt="" aria-hidden="true"></button>
+    <button class="btn-top" type="button" id="btnScrollTop" aria-label="맨 위로">TOP</button>
+  </div>
+
+</div>
+<script src="assets/js/script.js"></script>
+</body>
+</html>
